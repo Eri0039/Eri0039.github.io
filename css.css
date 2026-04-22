@@ -1,0 +1,99 @@
+body {
+    background-color: #000;
+    color: #fff;
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    overflow-x: hidden;
+}
+
+.pink { color: #ffbcd8; }
+.pink-glow { color: #ffbcd8; text-shadow: 0 0 10px #ffbcd8; }
+.pink-line { border-left: 4px solid #ffbcd8; padding-left: 10px; }
+
+nav {
+    position: fixed; top: 0; width: 100%;
+    padding: 30px 50px; display: flex; justify-content: space-between;
+    z-index: 100; box-sizing: border-box;
+}
+
+.page {
+    height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    scroll-snap-align: start;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.grid-item {
+    aspect-ratio: 4 / 5;
+    border: 1px solid #333;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.grid-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(100%);
+    transition: 0.5s;
+}
+
+.grid-item:hover {
+    border-color: #ffbcd8;
+    transform: translateY(-10px);
+}
+
+.grid-item:hover img {
+    filter: grayscale(0%);
+}
+
+.character-card {
+    width: 320px; height: 520px;
+    position: relative; border: 1px solid #fff;
+    background: #000; overflow: hidden;
+    transition: 0.4s;
+}
+
+.character-card:hover { border-color: #ffbcd8; box-shadow: 0 0 30px rgba(255, 0, 151, 0.3); }
+
+.card-npc { height: 380px; width: 100%; object-fit: cover; position: absolute; z-index: 2; }
+.card-back { opacity: 0.7; width: 100%; height: 70%; object-fit: cover; }
+
+.info {
+    position: absolute; bottom: 0; width: 100%;
+    background: #000; padding: 25px;
+    border-top: 1px solid #ffbcd8;
+}
+
+.hero-text { text-align: center; }
+.hero-text h1 { font-size: 8rem; margin: 0; }
+.hero-text h2 { font-size: 2rem; letter-spacing: 5px; }
+
+.scroll-down {
+    position: absolute; bottom: 30px;
+    font-size: 0.8rem; opacity: 0.5;
+    animation: bounce 2s infinite;
+}
+
+.contact-area a {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    display: block;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+.contact-area a:hover {
+    color: #ffbcd8 !important;
+    text-shadow: 0 0 5px #ffbcd8;
+}
